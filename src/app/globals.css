@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #000000;
+  }
+}
+
+body {
+  background: var(--background);
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Global text color - make all text black */
+* {
+  color: #000000 !important;
+}
+
+/* Footer exception - allow white text */
+footer,
+footer * {
+  color: inherit !important;
+}
+
+/* Specific text elements to ensure they're black */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+div,
+label,
+button,
+a {
+  color: #000000 !important;
+}
+
+/* Footer text should remain white */
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5,
+footer h6,
+footer p,
+footer span,
+footer div,
+footer label,
+footer a {
+  color: inherit !important;
+}
+
+/* Override any existing color classes that might interfere */
+.text-gray-900,
+.text-gray-800,
+.text-gray-700,
+.text-gray-600,
+.text-gray-500,
+.text-green-600,
+.text-blue-600,
+.text-yellow-600,
+.text-purple-600,
+.text-red-500,
+.text-white {
+  color: #000000 !important;
+}
+.text-white-footer {
+  color: white !important;
+}
+
+/* Keep specific colored elements that should remain colored */
+.text-green-600.bg-green-600,
+.text-white.bg-green-600,
+.text-white.bg-red-500,
+.text-white.bg-blue-500,
+.text-white.bg-purple-500,
+.text-white.bg-yellow-500 {
+  color: inherit !important;
+}
+
+/* Keep button text colors for better UX */
+button.bg-green-600,
+button.bg-green-700,
+button.bg-blue-600,
+button.bg-red-500 {
+  color: #ffffff !important;
+}
+
+/* Keep cart badge text white */
+.bg-green-600 .text-white,
+.bg-red-500 .text-white {
+  color: #ffffff !important;
+}
+
+/* Accordion animations */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Placeholder text styling */
+input::placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
+input::-webkit-input-placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
+input::-moz-placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
+input:-ms-input-placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
+/* Input text color - ensure all input text is visible */
+input,
+select,
+textarea {
+  color: #000000 !important;
+}
+
+/* Specific input types */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="search"],
+input[type="number"] {
+  color: #000000 !important;
+}
+
+/* Select dropdowns */
+select {
+  color: #000000 !important;
+}
+
+/* Textarea */
+textarea {
+  color: #000000 !important;
+}
